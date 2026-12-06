@@ -1,0 +1,10 @@
+# never commit your build output or your payload copies
+work/
+out/
+config.json
+counters.csv
+*.7z
+Package.zip
+*.ico
+*.gen.cs
+*.asm.cs
