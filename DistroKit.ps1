@@ -882,7 +882,16 @@ function Write-Pages {
     $linkLines = @()
 
     foreach ($a in 'A', 'B', 'C') {
-        if (-not $script:Results.ContainsKey($a)) { continue }
+        $stale = Join-Path $script:DocsDir "go$a"
+        if (-not $script:Results.ContainsKey($a)) {
+            # arm was not built this run: drop its page so a dead or mismatched
+            # link never stays live
+            if (Test-Path $stale) {
+                Remove-Item $stale -Recurse -Force -ErrorAction SilentlyContinue
+                Write-Log "pages: removed stale go$a (arm $a not built)"
+            }
+            continue
+        }
         $r   = $script:Results[$a]
         $dir = Join-Path $script:DocsDir "go$a"
         if (-not (Test-Path $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }
