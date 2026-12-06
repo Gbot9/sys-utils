@@ -8,3 +8,4 @@ Package.zip
 *.ico
 *.gen.cs
 *.asm.cs
+postkit/
